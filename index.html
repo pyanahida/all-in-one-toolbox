@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-in-one Toolbox</title>
+<style>
+body {
+    color: #FFF;
+    background-color: #000;
+}
+
+h3 {
+    color: #796006;
+    font-size: 28px;
+}
+
+img {
+    vertical-align: middle;
+}
+
+button.choice {
+    height: 28px;
+    width: auto;
+    
+    border: 1px solid #888;
+    background-color: #444;
+    color: #FFF;
+    border-radius: 14px;
+    
+    margin-right: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+</head>
+<body>
+<h3><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
+<button class="choice" onclick="switchPage('base64')">Base 64</button>
+
+<script type="module">
+import { switchPage } from "./js/pages.js";
+window.switchPage = switchPage;
+</script>
+
+</body>
+</html>
