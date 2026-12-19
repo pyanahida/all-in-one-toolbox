@@ -4,19 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All-in-one Toolbox</title>
+<link rel="stylesheet" href="shared.css">
 <style>
-body {
-    color: #FFF;
-    background-color: #000;
-}
-
-h3 {
+h3.text {
     color: #796006;
     font-size: 28px;
-}
-
-img {
-    vertical-align: middle;
 }
 
 button.choice {
@@ -39,8 +31,8 @@ button.choice {
 </style>
 </head>
 <body>
-<h3><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
-<button class="choice" onclick="switchPage('base64')">Base 64</button>
+<h3 class="text"><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
+<button class="choice" onclick="switchPage('base64')">Base 64 encrypt / decrypt</button>
 
 <script type="module">
 import { switchPage } from "./js/pages.js";
