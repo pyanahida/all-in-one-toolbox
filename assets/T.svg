@@ -1,0 +1,7 @@
+<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+    <path
+        d="M0 0 h20 v4 h-8 v16 h-4 v-16 h-8 z"
+        fill="#888"
+        stroke="none"
+    />
+</svg>
