@@ -23,6 +23,7 @@ button.choice {
     margin-right: 6px;
     padding-left: 6px;
     padding-right: 6px;
+    margin-bottom: 4px;
     
     display: flex;
     justify-content: center;
@@ -33,6 +34,7 @@ button.choice {
 <body>
 <h3 class="text"><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
 <button class="choice" onclick="switchPage('base64')">Base 64 encrypt / decrypt</button>
+<button class="choice" onclick="switchPage('num_sub_sup')">Number to subscript / superscript</button>
 
 <script type="module">
 import { switchPage } from "./js/pages.js";

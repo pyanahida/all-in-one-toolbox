@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number to subscript / superscript</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+<p class="title"><img class="back" src="./assets/back.svg" onclick="switchPage()">Number to subscript / superscript</p>
+<div class="ipt">
+    <img src="./assets/T.svg"></img>
+    <textarea id="ipt" class="ipt" rows="1" placeholder="Please input the content"></textarea>
+</div>
+<!--
+Reminder to myself
+sup: ^
+sub: _
+-->
+<button class="do" id="sup">To supscript</button>
+<button class="do" id="sub">To subscript</button>
+<p class="res" id="res" hidden></p>
+<script type="module">
+import { ctrl } from "./js/style_control.js";
+import { switchPage } from "./js/pages.js";
+
+ctrl();
+
+const SUP = document.getElementById("sup");
+const SUB = document.getElementById("sub");
+const IPT = document.getElementById("ipt");
+const RES = document.getElementById("res");
+
+SUP.addEventListener("click", ()=>{
+    RES.hidden = false;
+});
+
+SUB.addEventListener("click", ()=>{
+    RES.hidden = false;
+});
+
+window.switchPage = switchPage;
+</script>
+</body>
+</html>
