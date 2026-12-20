@@ -13,8 +13,8 @@
     <img src="./assets/T.svg"></img>
     <textarea id="ipt" class="ipt" rows="1" placeholder="Please input the content"></textarea>
 </div>
-<button class="do" id="en">Encrypt</button>
 <button class="do" id="de">Decrypt</button>
+<button class="do" id="en">Encrypt</button>
 <p class="res" id="res" hidden></p>
 <script type="module">
 import { ctrl } from "./js/style_control.js";
@@ -23,12 +23,12 @@ import { str2b64, b642str } from "./js/func.js";
 
 ctrl();
 
-const EN = document.getElementById("en");
 const DE = document.getElementById("de");
+const EN = document.getElementById("en");
 const IPT = document.getElementById("ipt");
 const RES = document.getElementById("res");
 
-EN.addEventListener("click", ()=>{
+DE.addEventListener("click", ()=>{
     const s = IPT.value.replace(/\n/g, "");
     if (s == "") {alert("Please enter the text content!"); return;}
     
@@ -37,7 +37,7 @@ EN.addEventListener("click", ()=>{
     RES.hidden = false;
 });
 
-DE.addEventListener("click", ()=>{
+EN.addEventListener("click", ()=>{
     const s = IPT.value;
     if (s == "") {alert("Please enter the text content!"); return;}
     
