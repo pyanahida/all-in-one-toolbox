@@ -24,6 +24,7 @@ sub: _
 <script type="module">
 import { ctrl } from "./js/style_control.js";
 import { switchPage } from "./js/pages.js";
+import { toSub, toSup } from "./js/func.js";
 
 ctrl();
 
@@ -33,10 +34,16 @@ const IPT = document.getElementById("ipt");
 const RES = document.getElementById("res");
 
 SUP.addEventListener("click", ()=>{
+    const ipt = IPT.value;
+    if (ipt === "") {alert("Please input the content!"); return;}
+    RES.textContent = toSup(ipt).join("");
     RES.hidden = false;
 });
 
 SUB.addEventListener("click", ()=>{
+    const ipt = IPT.value;
+    if (ipt === "") {alert("Please input the content!"); return;}
+    RES.textContent = toSub(ipt).join("");
     RES.hidden = false;
 });
 
