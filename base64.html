@@ -30,16 +30,16 @@ const RES = document.getElementById("res");
 
 DE.addEventListener("click", ()=>{
     const s = IPT.value.replace(/\n/g, "");
-    if (s == "") {alert("Please enter the text content!"); return;}
+    if (s === "") {alert("Please enter the text content!"); return;}
     
     const res = b642str(s);
-    RES.textContent = (res == null) ? "" : res;
+    RES.textContent = (res === null) ? "" : res;
     RES.hidden = false;
 });
 
 EN.addEventListener("click", ()=>{
     const s = IPT.value;
-    if (s == "") {alert("Please enter the text content!"); return;}
+    if (s === "") {alert("Please enter the text content!"); return;}
     
     const res = str2b64(s);
     RES.textContent = res;
