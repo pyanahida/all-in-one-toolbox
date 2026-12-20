@@ -11,12 +11,39 @@
 <p class="title">Base 64 encrypt / decrypt</p>
 <div class="ipt">
     <img src="./assets/T.svg"></img>
-    <textarea class="ipt" rows="1" placeholder="Please input the content"></textarea>
+    <textarea id="ipt" class="ipt" rows="1" placeholder="Please input the content"></textarea>
 </div>
+<button class="do" id="en">Encrypt</button>
+<button class="do" id="de">Decrypt</button>
+<p class="res" id="res" hidden></p>
 <script type="module">
 import { ctrl } from "./js/style_control.js";
+import { str2b64, b642str } from "./js/func.js";
 
 ctrl();
+
+const EN = document.getElementById("en");
+const DE = document.getElementById("de");
+const IPT = document.getElementById("ipt");
+const RES = document.getElementById("res");
+
+EN.addEventListener("click", ()=>{
+    const s = IPT.value.replace(/\n/g, "");
+    if (s == "") {alert("Please enter the text content!"); return;}
+    
+    const res = b642str(s);
+    RES.textContent = (res == null) ? "" : res;
+    RES.hidden = false;
+});
+
+DE.addEventListener("click", ()=>{
+    const s = IPT.value;
+    if (s == "") {alert("Please enter the text content!"); return;}
+    
+    const res = str2b64(s);
+    RES.textContent = res;
+    RES.hidden = false;
+});
 </script>
 </body>
 </html>
