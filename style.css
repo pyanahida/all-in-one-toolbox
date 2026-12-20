@@ -78,3 +78,8 @@ p.res {
     border-radius: 3px;
     font-size: 14px;
 }
+
+img.back {
+    margin-left: 4px;
+    margin-right: 3px;
+}
