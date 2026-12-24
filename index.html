@@ -6,14 +6,24 @@
 <title>All-in-one Toolbox</title>
 <link rel="stylesheet" href="shared.css">
 <style>
-h3.text {
-    color: #796006;
+h3 {
     font-size: 28px;
 }
 
-h3.feature {
+h3.text {
     color: #796006;
-    font-size: 28px;
+}
+
+h3.daily {
+    color: #FF837A;
+}
+
+h3.feature {
+    color: #000;
+    background: linear-gradient(125deg, #AEE991, #F8F5A2, #FDA8A8, #FBA3F7, #9FBDFF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 button.choice {
@@ -37,11 +47,14 @@ button.choice {
 </style>
 </head>
 <body>
+<h3 class="daily"><img src="./assets/daily.svg" alt="o"> Daily Tools</h3>
+<button class="choice" onclick="alert('WIP')">Time Screen</button>
+
 <h3 class="text"><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
 <button class="choice" onclick="switchPage('base64')">Base 64 encrypt / decrypt</button>
 <button class="choice" onclick="switchPage('num_sub_sup')">Number to subscript / superscript</button>
 
-<h3 class="text">Exclusive Tools</h3>
+<h3 class="feature">⭐️ Exclusive Tools</h3>
 <button class="choice" onclick="switchPage('arsc_decompile')">Arsc Decompile</button>
 
 <script type="module">
