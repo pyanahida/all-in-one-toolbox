@@ -11,6 +11,11 @@ h3.text {
     font-size: 28px;
 }
 
+h3.feature {
+    color: #796006;
+    font-size: 28px;
+}
+
 button.choice {
     height: 28px;
     width: auto;
@@ -35,6 +40,9 @@ button.choice {
 <h3 class="text"><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
 <button class="choice" onclick="switchPage('base64')">Base 64 encrypt / decrypt</button>
 <button class="choice" onclick="switchPage('num_sub_sup')">Number to subscript / superscript</button>
+
+<h3 class="text">Exclusive Tools</h3>
+<button class="choice" onclick="switchPage('arsc_decompile')">Arsc Decompile</button>
 
 <script type="module">
 import { switchPage } from "./js/pages.js";
