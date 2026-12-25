@@ -66,6 +66,14 @@ window.addEventListener('load', () => {
 D.addEventListener('click', () => { onExit(); });
 T.addEventListener('click', () => { onExit(); });
 
+DIV.addEventListener('click', () => {
+    night = !night;
+    const c = generateColor();
+    D.style.color = c[0];
+    T.style.color = c[0];
+    document.body.style.backgroundColor = c[1];
+});
+
 window.switchPage = switchPage;
 </script>
 </body>
