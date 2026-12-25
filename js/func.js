@@ -91,6 +91,90 @@ export function toSub(str) {
     return result;
 }
 
+// Morse code
+
+const morseObj = {
+    "A": "·−",
+    "B": "−···",
+    "C": "−·−·",
+    "D": "−··",
+    "E": "·",
+    "F": "··−·",
+    "G": "−−·",
+    "H": "····",
+    "I": "··",
+    "J": "·−−−",
+    "K": "−·−",
+    "L": "·−··",
+    "M": "−−",
+    "N": "−·",
+    "O": "−−−",
+    "P": "·−−·",
+    "Q": "−−·−",
+    "R": "·−·",
+    "S": "···",
+    "T": "−",
+    "U": "··−",
+    "V": "···−",
+    "W": "·−−",
+    "X": "−··−",
+    "Y": "−·−−",
+    "Z": "−−··",
+    "0": "−−−−−",
+    "1": "·−−−−",
+    "2": "··−−−",
+    "3": "···−−",
+    "4": "····−",
+    "5": "·····",
+    "6": "−····",
+    "7": "−−···",
+    "8": "−−−··",
+    "9": "−−−−·",
+    ".": "·−·−·−",
+    ",": "−−··−−",
+    "?": "··−−··",
+    "'": "·−−−−·",
+    "!": "−·−·−−",
+    "/": "−··−·",
+    "(": "−·−·−",
+    ")": "−·−·−−",
+    ":": "−−−···",
+    ";": "−·−·−·",
+    "=": "−···−",
+    "+": "·−·−·",
+    "-": "−····−",
+    '"': "·−··−·",
+    "$": "···−··−",
+    "_": "··−−·−"
+};
+
+export function toMorse(str) {
+    let result = [];
+    for (const i of str) {
+        let res = subObj[i];
+        if (res === undefined) {
+            const a = codePointAt(i);
+            const b = a.toString(2);
+            res = b.replace(/0/g, ".").replace(/1/g, "-");
+        }
+        result.push(res);
+    }
+    return result.join("/");
+}
+
+// Time
+
+export function getNow() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    
+    const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    const date = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())}`;
+    
+    return [time, date];
+}
+
+
 
 
 
