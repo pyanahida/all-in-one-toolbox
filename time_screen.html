@@ -63,15 +63,18 @@ window.addEventListener('load', () => {
     }, 1000);
 });
 
-D.addEventListener('click', () => { onExit(); });
-T.addEventListener('click', () => { onExit(); });
-
-DIV.addEventListener('click', () => {
-    night = !night;
-    const c = generateColor();
-    D.style.color = c[0];
-    T.style.color = c[0];
-    document.body.style.backgroundColor = c[1];
+DIV.addEventListener('click', (e) => {
+    if (e.target !== DIV) {
+        // Trigger internal D T
+        onExit();
+    }
+    else {
+        night = !night;
+        const c = generateColor();
+        D.style.color = c[0];
+        T.style.color = c[0];
+        document.body.style.backgroundColor = c[1];
+    }
 });
 
 window.switchPage = switchPage;
