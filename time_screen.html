@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Screen</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+</style>
+</head>
+<body>
+<!-- Default value is the time when this html was created -->
+<div id="div">
+    <p class="large" id="t">23:11:17</p>
+    <p class="small" id="d">2026/12/24</p>
+</div>
+<script type="module">
+import { switchPage } from "./js/pages.js";
+import { getNow } from "./js/func.js";
+
+const D = document.getElementById('d');
+const T = document.getElementById('t');
+const DIV = document.getElementById('div');
+
+let exit = false;
+let night = true;
+
+function generateColor() {
+    return [
+        night?"#FFF":"#000", // TEXT
+        night?"#000":"#FFF"  // BG
+    ];
+};
+
+function onExit() {
+    exit = true;
+    D.textContent = "Wait a moment, It'll exit right away.";
+}
+
+window.addEventListener('load', () => {
+    let a = getNow();
+    T.textContent = a[0];
+    D.textContent = a[1];
+    const id = setInterval(() => {
+        if (exit) {
+            clearInterval(id);
+            switchPage();
+        }
+        
+        a = getNow();
+        T.textContent = a[0];
+        D.textContent = a[1];
+    }, 1000);
+});
+
+D.addEventListener('click', () => { onExit(); });
+T.addEventListener('click', () => { onExit(); });
+
+window.switchPage = switchPage;
+</script>
+</body>
+</html>
