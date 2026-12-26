@@ -8,6 +8,19 @@ p.title {
     border-bottom: 1px solid #888;
 }
 
+p.large {
+    font-size: 64px;
+    
+    width: fit-content;
+    padding-bottom: 8px;
+}
+
+p.small {
+    font-size: 12px;
+    
+    width: fit-content;
+}
+
 div.ipt {
     border: 1px solid #888;
     border-radius: 5px;
@@ -83,3 +96,28 @@ img.back {
     margin-left: 4px;
     margin-right: 3px;
 }
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 3px;
+    background: #4CF;
+    border-radius: 1.5px;
+    outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #16C;
+    border: 3px solid #4CF;
+    cursor: pointer;
+}
+/*input[type=range]::-moz-range-thumb {
+width: 18px; height: 18px;
+border: none;
+border-radius: 50%;
+background: #4fc3f7;
+cursor: pointer;
+}*/
