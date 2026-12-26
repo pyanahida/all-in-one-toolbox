@@ -18,6 +18,10 @@ h3.daily {
     color: #FF837A;
 }
 
+h3.other {
+    color: #677070;
+}
+
 h3.feature {
     color: #000;
     background: linear-gradient(125deg, #AEE991, #F8F5A2, #FDA8A8, #FBA3F7, #9FBDFF);
@@ -50,9 +54,12 @@ button.choice {
 <h3 class="daily"><img src="./assets/daily.svg" alt="o"> Daily Tools</h3>
 <button class="choice" onclick="switchPage('time_screen')">Time Screen</button>
 
-<h3 class="text"><img src="./assets/text.svg" alt="&#128196;"> Text Tools</h3>
+<h3 class="text"><img src="./assets/text.svg" alt="&#128196;">Text Tools</h3>
 <button class="choice" onclick="switchPage('base64')">Base 64 encrypt / decrypt</button>
 <button class="choice" onclick="switchPage('num_sub_sup')">Number to subscript / superscript</button>
+
+<h3 class="other"><img src="./assets/other.svg" alt="&#;">Other Tools</h3>
+<button disabled class="choice" onclick="switchPage('random_num')">Random number generator</button>
 
 <h3 class="feature">⭐️ Exclusive Tools</h3>
 <button class="choice" onclick="switchPage('arsc_decompile')">Arsc Decompile</button>
