@@ -42,25 +42,50 @@ const TME = document.getElementById("tme");
 const RES = document.getElementById("res");
 const PAT = /[^0-9]/g;
 
+function ensureInt(s) {
+    // Empty
+    if (s === "") return s;
+    // Negative
+    if (s === "-") {
+        return "-"; // The user may not have finished writing yet
+    }
+    if (s[0] === "-") { // Len must gt 1, because last if
+        return `-${s.slice(1).replace(PAT, "")}`;
+    }
+    // Positive
+    return s.replace(PAT, "");
+}
+
 GEN.addEventListener("click", ()=>{
+    // Values
     const x = MAX.value;
     const n = MIN.value;
     const t = parseInt(TME.value, 10);
+    
+    // Empty
     if (x === "" || n === "") {alert("Please enter the number!"); return;}
     
+    // If the user only types a minus sign
+    if (x === "-" || n === "-") {alert("Please enter the number!"); return;}
+    
+    // Parsed value
     const px = parseInt(x, 10); // p: parsed
     const pn = parseInt(n, 10);
     
+    // Min > Max?!
     if (pn > px) { alert("The minimum value cannot be greater than the maximum value."); return; }
     
+    // Generate
     let generates = [];
     for (let i = 0; i < t; i++) { generates.push(randint(pn, px)); }
+    
+    // Show
     RES.innerHTML = generates.join('<br>');
     RES.hidden = false;
 });
 
-MAX.addEventListener("input", () => { MAX.value = MAX.value.replace(PAT, ""); });
-MIN.addEventListener("input", () => { MIN.value = MIN.value.replace(PAT, ""); });
+MAX.addEventListener("input", () => { MAX.value = ensureInt(MAX.value); });
+MIN.addEventListener("input", () => { MIN.value = ensureInt(MIN.value); });
 
 CLR.addEventListener("click", ()=>{
     RES.innerHTML = "";
