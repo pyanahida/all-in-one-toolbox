@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Number Generater</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<p class="title"><img class="back" src="./assets/back.svg" onclick="switchPage()">Base 64 encrypt / decrypt</p>
+<div class="ipt">
+    <img src="./assets/T.svg"></img>
+    <textarea id="min" class="ipt" rows="1" placeholder="Minimum"></textarea>
+</div>
+<div class="ipt" style="margin-top: 4px;">
+    <img src="./assets/T.svg"></img>
+    <textarea id="max" class="ipt" rows="1" placeholder="Maximum"></textarea>
+</div>
+<div class="ipt" style="margin-top: 4px;">
+    <label>Generated count: <span style="color: #78F" id="out">1</strong></label><br>
+    <input type="range"
+         id="slider"
+         min="1" max="10" step="1" value="1"
+         oninput="out.textContent = Number(this.value)">
+</div>
+<button class="do" id="clr">Clear</button>
+<button class="do" id="gen">Generate</button>
+<p class="res" id="res" hidden></p>
+<script type="module">
+import { ctrl } from "./js/style_control.js";
+import { switchPage } from "./js/pages.js";
+import { str2b64, b642str } from "./js/func.js";
+
+ctrl();
+
+const CLR = document.getElementById("clr");
+const GEN = document.getElementById("gen");
+const MAX = document.getElementById("max");
+const MIN = document.getElementById("min");
+const RES = document.getElementById("res");
+
+GEN.addEventListener("click", ()=>{
+    const s = IPT.value.replace(/\n/g, "");
+    if (s === "") {alert("Please enter the text content!"); return;}
+    
+    const res = b642str(s);
+    RES.textContent = (res === null) ? "" : res;
+    RES.hidden = false;
+});
+
+EN.addEventListener("click", ()=>{
+    const s = IPT.value;
+    if (s === "") {alert("Please enter the text content!"); return;}
+    
+    const res = str2b64(s);
+    RES.textContent = res;
+    RES.hidden = false;
+});
+
+window.switchPage = switchPage;
+</script>
+</body>
+</html>
