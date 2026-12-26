@@ -48,17 +48,21 @@ button.choice {
     justify-content: center;
     align-items: center;
 }
+
+img.icon {
+    margin-right: 6px;
+}
 </style>
 </head>
 <body>
-<h3 class="daily"><img src="./assets/daily.svg" alt="o"> Daily Tools</h3>
+<h3 class="daily"><img class="icon" src="./assets/daily.svg" alt="o">Daily Tools</h3>
 <button class="choice" onclick="switchPage('time_screen')">Time Screen</button>
 
-<h3 class="text"><img src="./assets/text.svg" alt="&#128196;">Text Tools</h3>
+<h3 class="text"><img class="icon" src="./assets/text.svg" alt="&#128196;">Text Tools</h3>
 <button class="choice" onclick="switchPage('base64')">Base 64 encrypt / decrypt</button>
 <button class="choice" onclick="switchPage('num_sub_sup')">Number to subscript / superscript</button>
 
-<h3 class="other"><img src="./assets/other.svg" alt="&#;">Other Tools</h3>
+<h3 class="other"><img class="icon" src="./assets/other.svg" alt="&#;">Other Tools</h3>
 <button disabled class="choice" onclick="switchPage('random_num')">Random number generator</button>
 
 <h3 class="feature">⭐️ Exclusive Tools</h3>
