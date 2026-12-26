@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>X</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: #fff; color: #000;
+  font-family: "Courier New", Courier, monospace;
+  overflow: auto;
+}
+#stage {
+  padding: 24px;
+  font-size: 20px;
+  line-height: 1.25;
+  white-space: pre;
+  letter-spacing: 2px;
+}
+#start {
+  display: block;
+  margin: 24px;
+  padding: 14px 28px;
+  background: #000;
+  color: #fff;
+  border: 2px solid #000;
+  border-radius: 0;
+  font: bold 20px "Courier New", Courier, monospace;
+  cursor: pointer;
+}
+#start:hover { background: #fff; color: #000; }
+</style>
+</head>
+<body>
+<button id="start">START</button>
+<div id="stage"></div>
+<script>
+const stage = document.getElementById('stage');
+let running = false;
+
+function sleep(ms) {
+  return new Promise(r => setTimeout(r, ms));
+}
+function nl() {
+  stage.textContent += '\n';
+}
+async function unit(isX, bpm, stay, h = 16, dot = false) {
+  const sleepFor = 240 / (bpm * h);
+  const realSleep = sleepFor * stay * (dot ? 1.5 : 1);
+  stage.textContent += isX ? 'X' : 'O';
+  await sleep(realSleep * 1000);
+}
+
+const a1 = async t => {
+  await unit(t,130,4); await unit(t,130,4); await unit(t,130,2);
+  await unit(t,130,2); await unit(t,130,4); nl();
+};
+const a2 = async t => {
+  await unit(t,130,2); await unit(t,130,3); await unit(t,130,3);
+  await unit(t,130,2); await unit(t,130,2); await unit(t,130,4); nl();
+};
+const a3 = async t => {
+  await unit(t,135,3); await unit(t,135,3); await unit(t,135,2);
+  await unit(t,135,1,12); await unit(t,135,1,12); await unit(t,135,1,12);
+  await unit(t,135,4); nl();
+};
+const a4 = async t => {
+  const x = t ? 140 : 145;
+  await unit(t,x,1); await unit(t,x,2); await unit(t,x,1); await unit(t,x,2);
+  await unit(t,x,1); await unit(t,x,1); await unit(t,x,2); await unit(t,x,2);
+  await unit(t,x,4); nl();
+};
+const b1 = async t => {
+  await unit(t,150,2); await unit(t,150,2); await unit(t,150,4); nl();
+};
+const b2 = async t => {
+  await unit(t,150,1); await unit(t,150,1); await unit(t,150,2); await unit(t,150,4); nl();
+};
+const b3 = async t => {
+  for (let _ = 0; _ < 2; _++) {
+    await unit(t,160,1); await unit(t,160,1); await unit(t,160,2);
+  }
+  nl();
+};
+const b4 = async t => {
+  for (let _ = 0; _ < 4; _++) await unit(t,160,1,12);
+  await unit(t,160,2,12); nl();
+};
+const b5 = async t => {
+  for (let _ = 0; _ < 6; _++) await unit(t,170,1);
+  await unit(t,170,2); nl();
+};
+const b6 = async t => {
+  await unit(t,170,1,32); await unit(t,170,1,32); await unit(t,170,1);
+  await unit(t,170,2); await unit(t,170,2); await unit(t,170,2); nl();
+};
+const c1 = async (t, bpm) => {
+  await unit(t,bpm,2); await unit(t,bpm,2);
+  stage.textContent += ' ';
+};
+
+async function run() {
+  const order = [a1,a2,a3,a4,b1,b2,b3,b4,b5,b6];
+  for (const i of order) { await i(true); await i(false); }
+  for (const i of [180,190]) {
+    for (let _ = 0; _ < 2; _++) { await c1(true,i); await c1(false,i); }
+  }
+  nl();
+  for (let i = 200; i < 260; i += 10) {
+    for (let _ = 0; _ < 4; _++) { await unit(true,i,2); await unit(false,i,2); }
+    stage.textContent += ' ';
+  }
+  nl();
+  for (let _ = 0; _ < 31; _++) await unit(true,256,1);
+  nl();
+}
+
+document.getElementById('start').addEventListener('click', () => {
+  if (running) return;
+  running = true;
+  document.getElementById('start').style.display = 'none';
+  run();
+});
+</script>
+</body>
+</html>
+
+<!-- AI GENERATED -->
