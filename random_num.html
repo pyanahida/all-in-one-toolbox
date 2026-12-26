@@ -20,7 +20,7 @@
 <div class="ipt" style="margin-top: 4px;">
     <label>Generated count: <span style="color: #78F" id="out">1</strong></label><br>
     <input type="range"
-         id="slider"
+         id="tme"
          min="1" max="10" step="1" value="1"
          oninput="out.textContent = Number(this.value)">
 </div>
@@ -30,7 +30,7 @@
 <script type="module">
 import { ctrl } from "./js/style_control.js";
 import { switchPage } from "./js/pages.js";
-import { str2b64, b642str } from "./js/func.js";
+import { randint } from "./js/func.js";
 
 ctrl();
 
@@ -38,18 +38,28 @@ const CLR = document.getElementById("clr");
 const GEN = document.getElementById("gen");
 const MAX = document.getElementById("max");
 const MIN = document.getElementById("min");
+const TME = document.getElementById("tme");
 const RES = document.getElementById("res");
+const PAT = /[0-9]/g;
 
 GEN.addEventListener("click", ()=>{
-    const s = IPT.value.replace(/\n/g, "");
-    if (s === "") {alert("Please enter the text content!"); return;}
+    const x = MAX.value;
+    const n = MIN.value;
+    const t = parseInt(TME.value, 10);
+    if (x === "" || n === "") {alert("Please enter the number!"); return;}
     
-    const res = b642str(s);
-    RES.textContent = (res === null) ? "" : res;
+    const px = parseInt(x, 10); // p: parsed
+    const pn = parseInt(n, 10);
+    
+    if (pn > px) { alert("The minimum value cannot be greater than the maximum value."); return; }
+    
+    let generates = [];
+    for (let i = 0; i < t; i++) { generates.push(randint(pn, px)); }
+    RES.innerHTML = generates.join('<br>');
     RES.hidden = false;
 });
 
-EN.addEventListener("click", ()=>{
+/*EN.addEventListener("click", ()=>{
     const s = IPT.value;
     if (s === "") {alert("Please enter the text content!"); return;}
     
@@ -57,6 +67,7 @@ EN.addEventListener("click", ()=>{
     RES.textContent = res;
     RES.hidden = false;
 });
+*/
 
 window.switchPage = switchPage;
 </script>
