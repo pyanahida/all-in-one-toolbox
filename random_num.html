@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="shared.css">
 </head>
 <body>
-<p class="title"><img class="back" src="./assets/back.svg" onclick="switchPage()">Base 64 encrypt / decrypt</p>
+<p class="title"><img class="back" src="./assets/back.svg" onclick="switchPage()">Random Number Generator</p>
 <div class="ipt">
     <img src="./assets/T.svg"></img>
     <textarea id="min" class="ipt" rows="1" placeholder="Minimum"></textarea>
@@ -40,7 +40,7 @@ const MAX = document.getElementById("max");
 const MIN = document.getElementById("min");
 const TME = document.getElementById("tme");
 const RES = document.getElementById("res");
-const PAT = /[0-9]/g;
+const PAT = /[^0-9]/g;
 
 GEN.addEventListener("click", ()=>{
     const x = MAX.value;
@@ -59,15 +59,13 @@ GEN.addEventListener("click", ()=>{
     RES.hidden = false;
 });
 
-/*EN.addEventListener("click", ()=>{
-    const s = IPT.value;
-    if (s === "") {alert("Please enter the text content!"); return;}
-    
-    const res = str2b64(s);
-    RES.textContent = res;
-    RES.hidden = false;
+MAX.addEventListener("input", () => { MAX.value = MAX.value.replace(PAT, ""); });
+MIN.addEventListener("input", () => { MIN.value = MIN.value.replace(PAT, ""); });
+
+CLR.addEventListener("click", ()=>{
+    RES.innerHTML = "";
+    RES.hidden = true;
 });
-*/
 
 window.switchPage = switchPage;
 </script>
