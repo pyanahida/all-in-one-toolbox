@@ -1,30 +1,24 @@
-<!doctype html>
-<html lang="zh">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>xterfusion</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:#fff}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px;font-family:monospace}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{width:100%;height:100%;background:#000;color:#fff;font-family:"Courier New",Courier,monospace}
 #start{
-  width:min(78vw,420px);height:96px;
-  background:#000;color:#fff;
-  border:3px solid #fff;border-radius:0;
-  font:700 32px monospace;letter-spacing:6px;
-  cursor:pointer;
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(80vw,440px);height:112px;
+  background:#fff;color:#000;border:3px solid #fff;
+  font:700 36px/1 "Courier New",Courier,monospace;letter-spacing:.12em;
+  cursor:pointer;z-index:10;
 }
-#start:hover,#start:active{background:#fff;color:#000}
 #out{
-  display:none;
-  width:min(92vw,900px);min-height:60vh;max-height:70vh;
-  overflow:auto;
-  border:3px solid #fff;border-radius:0;
-  padding:20px;
-  background:#000;color:#fff;
-  font:16px/1.35 monospace;
-  white-space:pre-wrap;word-break:break-all;
+  display:none;position:fixed;left:16px;top:16px;right:16px;bottom:16px;
+  border:3px solid #fff;padding:16px;
+  font:700 clamp(18px,4.5vw,26px)/1.25 "Courier New",Courier,monospace;
+  white-space:pre;overflow:auto;
 }
 </style>
 </head>
@@ -32,173 +26,264 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <button id="start">START</button>
 <code id="out"></code>
 <script>
-function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
-const out = document.getElementById('out');
-const startBtn = document.getElementById('start');
-function nl(){ out.textContent += '\n'; }
-async function unit(is_x, bpm, stay, h = 16, dot = false){
-  const sleep_for = 240 / (bpm * h);
-  const real_sleep = sleep_for * stay * (dot ? 1.5 : 1);
-  out.textContent += is_x ? 'X' : 'O';
-  await sleep(real_sleep * 1000);
-}
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+const out=document.getElementById('out');
+const startBtn=document.getElementById('start');
+function nl(){ out.textContent+='\n'; }
+async function emit(ch,ms){ out.textContent+=ch; await sleep(ms); }
 async function run(){
-  startBtn.style.display = 'none';
-  out.style.display = 'block';
-  await sleep(40);
-  await unit(true,130,4,16,false);
-  await unit(true,130,4,16,false);
-  await unit(true,130,2,16,false);
-  await unit(true,130,2,16,false);
-  await unit(true,130,4,16,false);
+  startBtn.style.display='none';
+  out.style.display='block';
+  await emit('X', 461.538462);
+  await emit('X', 461.538462);
+  await emit('X', 230.769231);
+  await emit('X', 230.769231);
+  await emit('X', 461.538462);
   nl();
-  await unit(false,130,4,16,false);
-  await unit(false,130,4,16,false);
-  await unit(false,130,2,16,false);
-  await unit(false,130,2,16,false);
-  await unit(false,130,4,16,false);
+  await emit('O', 461.538462);
+  await emit('O', 461.538462);
+  await emit('O', 230.769231);
+  await emit('O', 230.769231);
+  await emit('O', 461.538462);
   nl();
-  await unit(true,130,3,16,false);
-  await unit(true,130,3,16,false);
-  await unit(true,130,2,16,false);
-  await unit(true,130,1,12,false);
-  await unit(true,130,1,12,false);
-  await unit(true,130,1,12,false);
-  await unit(true,130,4,16,false);
+  await emit('X', 230.769231);
+  await emit('X', 346.153846);
+  await emit('X', 346.153846);
+  await emit('X', 230.769231);
+  await emit('X', 230.769231);
+  await emit('X', 461.538462);
   nl();
-  await unit(false,130,3,16,false);
-  await unit(false,130,3,16,false);
-  await unit(false,130,2,16,false);
-  await unit(false,130,1,12,false);
-  await unit(false,130,1,12,false);
-  await unit(false,130,1,12,false);
-  await unit(false,130,4,16,false);
+  await emit('O', 230.769231);
+  await emit('O', 346.153846);
+  await emit('O', 346.153846);
+  await emit('O', 230.769231);
+  await emit('O', 230.769231);
+  await emit('O', 461.538462);
   nl();
-  await unit(true,135,3,16,false);
-  await unit(true,135,3,16,false);
-  await unit(true,135,2,16,false);
-  await unit(true,135,1,12,false);
-  await unit(true,135,1,12,false);
-  await unit(true,135,1,12,false);
-  await unit(true,135,4,16,false);
+  await emit('X', 333.333333);
+  await emit('X', 333.333333);
+  await emit('X', 222.222222);
+  await emit('X', 148.148148);
+  await emit('X', 148.148148);
+  await emit('X', 148.148148);
+  await emit('X', 444.444444);
   nl();
-  await unit(false,135,3,16,false);
-  await unit(false,135,3,16,false);
-  await unit(false,135,2,16,false);
-  await unit(false,135,1,12,false);
-  await unit(false,135,1,12,false);
-  await unit(false,135,1,12,false);
-  await unit(false,135,4,16,false);
+  await emit('O', 333.333333);
+  await emit('O', 333.333333);
+  await emit('O', 222.222222);
+  await emit('O', 148.148148);
+  await emit('O', 148.148148);
+  await emit('O', 148.148148);
+  await emit('O', 444.444444);
   nl();
-  await unit(true,140,1,16,false);
-  await unit(true,140,2,16,false);
-  await unit(true,140,1,16,false);
-  await unit(true,140,2,16,false);
-  await unit(true,140,1,16,false);
-  await unit(true,140,1,16,false);
-  await unit(true,140,2,16,false);
-  await unit(true,140,2,16,false);
-  await unit(true,140,4,16,false);
+  await emit('X', 107.142857);
+  await emit('X', 214.285714);
+  await emit('X', 107.142857);
+  await emit('X', 214.285714);
+  await emit('X', 107.142857);
+  await emit('X', 107.142857);
+  await emit('X', 214.285714);
+  await emit('X', 214.285714);
+  await emit('X', 428.571429);
   nl();
-  await unit(false,145,1,16,false);
-  await unit(false,145,2,16,false);
-  await unit(false,145,1,16,false);
-  await unit(false,145,2,16,false);
-  await unit(false,145,1,16,false);
-  await unit(false,145,1,16,false);
-  await unit(false,145,2,16,false);
-  await unit(false,145,2,16,false);
-  await unit(false,145,4,16,false);
+  await emit('O', 103.448276);
+  await emit('O', 206.896552);
+  await emit('O', 103.448276);
+  await emit('O', 206.896552);
+  await emit('O', 103.448276);
+  await emit('O', 103.448276);
+  await emit('O', 206.896552);
+  await emit('O', 206.896552);
+  await emit('O', 413.793103);
   nl();
-  await unit(true,150,2,16,false);
-  await unit(true,150,2,16,false);
-  await unit(true,150,4,16,false);
+  await emit('X', 200.000000);
+  await emit('X', 200.000000);
+  await emit('X', 400.000000);
   nl();
-  await unit(false,150,2,16,false);
-  await unit(false,150,2,16,false);
-  await unit(false,150,4,16,false);
+  await emit('O', 200.000000);
+  await emit('O', 200.000000);
+  await emit('O', 400.000000);
   nl();
-  await unit(true,150,1,16,false);
-  await unit(true,150,1,16,false);
-  await unit(true,150,2,16,false);
-  await unit(true,150,4,16,false);
+  await emit('X', 100.000000);
+  await emit('X', 100.000000);
+  await emit('X', 200.000000);
+  await emit('X', 400.000000);
   nl();
-  await unit(false,150,1,16,false);
-  await unit(false,150,1,16,false);
-  await unit(false,150,2,16,false);
-  await unit(false,150,4,16,false);
+  await emit('O', 100.000000);
+  await emit('O', 100.000000);
+  await emit('O', 200.000000);
+  await emit('O', 400.000000);
   nl();
-  for(let _=0;_<2;_++){
-    await unit(true,160,1,16,false);
-    await unit(true,160,1,16,false);
-    await unit(true,160,2,16,false);
-  }
+  await emit('X', 93.750000);
+  await emit('X', 93.750000);
+  await emit('X', 187.500000);
+  await emit('X', 93.750000);
+  await emit('X', 93.750000);
+  await emit('X', 187.500000);
   nl();
-  for(let _=0;_<2;_++){
-    await unit(false,160,1,16,false);
-    await unit(false,160,1,16,false);
-    await unit(false,160,2,16,false);
-  }
+  await emit('O', 93.750000);
+  await emit('O', 93.750000);
+  await emit('O', 187.500000);
+  await emit('O', 93.750000);
+  await emit('O', 93.750000);
+  await emit('O', 187.500000);
   nl();
-  for(let _=0;_<4;_++){
-    await unit(true,160,1,12,false);
-    await unit(true,160,2,12,false);
-  }
+  await emit('X', 125.000000);
+  await emit('X', 125.000000);
+  await emit('X', 125.000000);
+  await emit('X', 125.000000);
+  await emit('X', 250.000000);
   nl();
-  for(let _=0;_<4;_++){
-    await unit(false,160,1,12,false);
-    await unit(false,160,2,12,false);
-  }
+  await emit('O', 125.000000);
+  await emit('O', 125.000000);
+  await emit('O', 125.000000);
+  await emit('O', 125.000000);
+  await emit('O', 250.000000);
   nl();
-  for(let _=0;_<6;_++){
-    await unit(true,170,1,16,false);
-    await unit(true,170,2,16,false);
-  }
+  await emit('X', 88.235294);
+  await emit('X', 88.235294);
+  await emit('X', 88.235294);
+  await emit('X', 88.235294);
+  await emit('X', 88.235294);
+  await emit('X', 88.235294);
+  await emit('X', 176.470588);
   nl();
-  for(let _=0;_<6;_++){
-    await unit(false,170,1,16,false);
-    await unit(false,170,2,16,false);
-  }
+  await emit('O', 88.235294);
+  await emit('O', 88.235294);
+  await emit('O', 88.235294);
+  await emit('O', 88.235294);
+  await emit('O', 88.235294);
+  await emit('O', 88.235294);
+  await emit('O', 176.470588);
   nl();
-  await unit(true,170,1,32,false);
-  await unit(true,170,1,32,false);
-  await unit(true,170,1,16,false);
-  await unit(true,170,2,16,false);
-  await unit(true,170,2,16,false);
-  await unit(true,170,2,16,false);
+  await emit('X', 44.117647);
+  await emit('X', 44.117647);
+  await emit('X', 88.235294);
+  await emit('X', 176.470588);
+  await emit('X', 176.470588);
+  await emit('X', 176.470588);
   nl();
-  await unit(false,170,1,32,false);
-  await unit(false,170,1,32,false);
-  await unit(false,170,1,16,false);
-  await unit(false,170,2,16,false);
-  await unit(false,170,2,16,false);
-  await unit(false,170,2,16,false);
+  await emit('O', 44.117647);
+  await emit('O', 44.117647);
+  await emit('O', 88.235294);
+  await emit('O', 176.470588);
+  await emit('O', 176.470588);
+  await emit('O', 176.470588);
   nl();
-  for(const i of [180,190]){
-    for(let _=0;_<2;_++){
-      await unit(true,i,2,16,false);
-      await unit(true,i,2,16,false);
-      out.textContent += ' ';
-      await unit(false,i,2,16,false);
-      await unit(false,i,2,16,false);
-      out.textContent += ' ';
-    }
-    nl();
-  }
-  for(const i of [200,210,220,230,240,250]){
-    for(let _=0;_<4;_++){
-      await unit(true,i,2,16,false);
-      await unit(false,i,2,16,false);
-    }
-    out.textContent += ' ';
-    nl();
-  }
-  for(let _=0;_<31;_++){
-    await unit(true,256,1,16,false);
-  }
+  await emit('X', 166.666667);
+  await emit('X', 166.666667);
+  out.textContent += ' ';
+  await emit('O', 166.666667);
+  await emit('O', 166.666667);
+  out.textContent += ' ';
+  await emit('X', 166.666667);
+  await emit('X', 166.666667);
+  out.textContent += ' ';
+  await emit('O', 166.666667);
+  await emit('O', 166.666667);
+  out.textContent += ' ';
+  await emit('X', 157.894737);
+  await emit('X', 157.894737);
+  out.textContent += ' ';
+  await emit('O', 157.894737);
+  await emit('O', 157.894737);
+  out.textContent += ' ';
+  await emit('X', 157.894737);
+  await emit('X', 157.894737);
+  out.textContent += ' ';
+  await emit('O', 157.894737);
+  await emit('O', 157.894737);
+  out.textContent += ' ';
+  nl();
+  await emit('X', 150.000000);
+  await emit('O', 150.000000);
+  await emit('X', 150.000000);
+  await emit('O', 150.000000);
+  await emit('X', 150.000000);
+  await emit('O', 150.000000);
+  await emit('X', 150.000000);
+  await emit('O', 150.000000);
+  out.textContent += ' ';
+  await emit('X', 142.857143);
+  await emit('O', 142.857143);
+  await emit('X', 142.857143);
+  await emit('O', 142.857143);
+  await emit('X', 142.857143);
+  await emit('O', 142.857143);
+  await emit('X', 142.857143);
+  await emit('O', 142.857143);
+  out.textContent += ' ';
+  await emit('X', 136.363636);
+  await emit('O', 136.363636);
+  await emit('X', 136.363636);
+  await emit('O', 136.363636);
+  await emit('X', 136.363636);
+  await emit('O', 136.363636);
+  await emit('X', 136.363636);
+  await emit('O', 136.363636);
+  out.textContent += ' ';
+  await emit('X', 130.434783);
+  await emit('O', 130.434783);
+  await emit('X', 130.434783);
+  await emit('O', 130.434783);
+  await emit('X', 130.434783);
+  await emit('O', 130.434783);
+  await emit('X', 130.434783);
+  await emit('O', 130.434783);
+  out.textContent += ' ';
+  await emit('X', 125.000000);
+  await emit('O', 125.000000);
+  await emit('X', 125.000000);
+  await emit('O', 125.000000);
+  await emit('X', 125.000000);
+  await emit('O', 125.000000);
+  await emit('X', 125.000000);
+  await emit('O', 125.000000);
+  out.textContent += ' ';
+  await emit('X', 120.000000);
+  await emit('O', 120.000000);
+  await emit('X', 120.000000);
+  await emit('O', 120.000000);
+  await emit('X', 120.000000);
+  await emit('O', 120.000000);
+  await emit('X', 120.000000);
+  await emit('O', 120.000000);
+  out.textContent += ' ';
+  nl();
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
+  await emit('X', 58.593750);
   nl();
 }
-startBtn.addEventListener('click', run);
+startBtn.addEventListener('click',run);
 </script>
 </body>
 </html>
