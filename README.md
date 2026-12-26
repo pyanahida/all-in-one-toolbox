@@ -4,7 +4,7 @@ After asking my friends, I came up with the idea to design this webpage.
 
 # Tools
 
-Aside from the featured features, all other functions were suggested by my friend.
+Aside from the featured features, all other functions were suggested by my friend. 
 
 No AI was involved in any of the files except those listed below:
 
