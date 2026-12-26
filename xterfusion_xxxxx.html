@@ -1,3 +1,303 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px;font-family:monospace}
+#start{
+  width:min(78vw,420px);height:96px;
+  background:#000;color:#fff;
+  border:3px solid #fff;border-radius:0;
+  font:700 32px monospace;letter-spacing:6px;
+  cursor:pointer;
+}
+#start:hover,#start:active{background:#fff;color:#000}
+#out{
+  display:none;
+  width:min(92vw,900px);min-height:60vh;max-height:70vh;
+  overflow:auto;
+  border:3px solid #fff;border-radius:0;
+  padding:20px;
+  background:#000;color:#fff;
+  font:16px/1.35 monospace;
+  white-space:pre-wrap;word-break:break-all;
+}
+</style>
+</head>
+<body>
+<button id="start">START</button>
+<code id="out"></code>
+<script>
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+const out = document.getElementById('out');
+const startBtn = document.getElementById('start');
+function nl(){ out.textContent += '\n'; }
+async function unit(is_x, bpm, stay, h = 16, dot = false){
+  const sleep_for = 240 / (bpm * h);
+  const real_sleep = sleep_for * stay * (dot ? 1.5 : 1);
+  out.textContent += is_x ? 'X' : 'O';
+  await sleep(real_sleep * 1000);
+}
+async function run(){
+  await sleep(40);
+  await unit(true,130,4,16,false);
+  await unit(true,130,4,16,false);
+  await unit(true,130,2,16,false);
+  await unit(true,130,2,16,false);
+  await unit(true,130,4,16,false);
+  nl();
+  await unit(false,130,4,16,false);
+  await unit(false,130,4,16,false);
+  await unit(false,130,2,16,false);
+  await unit(false,130,2,16,false);
+  await unit(false,130,4,16,false);
+  nl();
+  await unit(true,130,2,16,false);
+  await unit(true,130,3,16,false);
+  await unit(true,130,3,16,false);
+  await unit(true,130,2,16,false);
+  await unit(true,130,2,16,false);
+  await unit(true,130,4,16,false);
+  nl();
+  await unit(false,130,2,16,false);
+  await unit(false,130,3,16,false);
+  await unit(false,130,3,16,false);
+  await unit(false,130,2,16,false);
+  await unit(false,130,2,16,false);
+  await unit(false,130,4,16,false);
+  nl();
+  await unit(true,135,3,16,false);
+  await unit(true,135,3,16,false);
+  await unit(true,135,2,16,false);
+  await unit(true,135,1,12,false);
+  await unit(true,135,1,12,false);
+  await unit(true,135,1,12,false);
+  await unit(true,135,4,16,false);
+  nl();
+  await unit(false,135,3,16,false);
+  await unit(false,135,3,16,false);
+  await unit(false,135,2,16,false);
+  await unit(false,135,1,12,false);
+  await unit(false,135,1,12,false);
+  await unit(false,135,1,12,false);
+  await unit(false,135,4,16,false);
+  nl();
+  await unit(true,140,1,16,false);
+  await unit(true,140,2,16,false);
+  await unit(true,140,1,16,false);
+  await unit(true,140,2,16,false);
+  await unit(true,140,1,16,false);
+  await unit(true,140,1,16,false);
+  await unit(true,140,2,16,false);
+  await unit(true,140,2,16,false);
+  await unit(true,140,4,16,false);
+  nl();
+  await unit(false,145,1,16,false);
+  await unit(false,145,2,16,false);
+  await unit(false,145,1,16,false);
+  await unit(false,145,2,16,false);
+  await unit(false,145,1,16,false);
+  await unit(false,145,1,16,false);
+  await unit(false,145,2,16,false);
+  await unit(false,145,2,16,false);
+  await unit(false,145,4,16,false);
+  nl();
+  await unit(true,150,2,16,false);
+  await unit(true,150,2,16,false);
+  await unit(true,150,4,16,false);
+  nl();
+  await unit(false,150,2,16,false);
+  await unit(false,150,2,16,false);
+  await unit(false,150,4,16,false);
+  nl();
+  await unit(true,150,1,16,false);
+  await unit(true,150,1,16,false);
+  await unit(true,150,2,16,false);
+  await unit(true,150,4,16,false);
+  nl();
+  await unit(false,150,1,16,false);
+  await unit(false,150,1,16,false);
+  await unit(false,150,2,16,false);
+  await unit(false,150,4,16,false);
+  nl();
+  await unit(true,160,1,16,false);
+  await unit(true,160,1,16,false);
+  await unit(true,160,2,16,false);
+  await unit(true,160,1,16,false);
+  await unit(true,160,1,16,false);
+  await unit(true,160,2,16,false);
+  nl();
+  await unit(false,160,1,16,false);
+  await unit(false,160,1,16,false);
+  await unit(false,160,2,16,false);
+  await unit(false,160,1,16,false);
+  await unit(false,160,1,16,false);
+  await unit(false,160,2,16,false);
+  nl();
+  await unit(true,160,1,12,false);
+  await unit(true,160,1,12,false);
+  await unit(true,160,1,12,false);
+  await unit(true,160,1,12,false);
+  await unit(true,160,2,12,false);
+  nl();
+  await unit(false,160,1,12,false);
+  await unit(false,160,1,12,false);
+  await unit(false,160,1,12,false);
+  await unit(false,160,1,12,false);
+  await unit(false,160,2,12,false);
+  nl();
+  await unit(true,170,1,16,false);
+  await unit(true,170,1,16,false);
+  await unit(true,170,1,16,false);
+  await unit(true,170,1,16,false);
+  await unit(true,170,1,16,false);
+  await unit(true,170,1,16,false);
+  await unit(true,170,2,16,false);
+  nl();
+  await unit(false,170,1,16,false);
+  await unit(false,170,1,16,false);
+  await unit(false,170,1,16,false);
+  await unit(false,170,1,16,false);
+  await unit(false,170,1,16,false);
+  await unit(false,170,1,16,false);
+  await unit(false,170,2,16,false);
+  nl();
+  await unit(true,170,1,32,false);
+  await unit(true,170,1,32,false);
+  await unit(true,170,1,16,false);
+  await unit(true,170,2,16,false);
+  await unit(true,170,2,16,false);
+  await unit(true,170,2,16,false);
+  nl();
+  await unit(false,170,1,32,false);
+  await unit(false,170,1,32,false);
+  await unit(false,170,1,16,false);
+  await unit(false,170,2,16,false);
+  await unit(false,170,2,16,false);
+  await unit(false,170,2,16,false);
+  nl();
+  await unit(true,180,2,16,false);
+  await unit(true,180,2,16,false);
+  out.textContent += " ";
+  await unit(false,180,2,16,false);
+  await unit(false,180,2,16,false);
+  out.textContent += " ";
+  await unit(true,180,2,16,false);
+  await unit(true,180,2,16,false);
+  out.textContent += " ";
+  await unit(false,180,2,16,false);
+  await unit(false,180,2,16,false);
+  out.textContent += " ";
+  await unit(true,190,2,16,false);
+  await unit(true,190,2,16,false);
+  out.textContent += " ";
+  await unit(false,190,2,16,false);
+  await unit(false,190,2,16,false);
+  out.textContent += " ";
+  await unit(true,190,2,16,false);
+  await unit(true,190,2,16,false);
+  out.textContent += " ";
+  await unit(false,190,2,16,false);
+  await unit(false,190,2,16,false);
+  out.textContent += " ";
+  nl();
+  await unit(true,200,2,16,false);
+  await unit(false,200,2,16,false);
+  await unit(true,200,2,16,false);
+  await unit(false,200,2,16,false);
+  await unit(true,200,2,16,false);
+  await unit(false,200,2,16,false);
+  await unit(true,200,2,16,false);
+  await unit(false,200,2,16,false);
+  out.textContent += " ";
+  await unit(true,210,2,16,false);
+  await unit(false,210,2,16,false);
+  await unit(true,210,2,16,false);
+  await unit(false,210,2,16,false);
+  await unit(true,210,2,16,false);
+  await unit(false,210,2,16,false);
+  await unit(true,210,2,16,false);
+  await unit(false,210,2,16,false);
+  out.textContent += " ";
+  await unit(true,220,2,16,false);
+  await unit(false,220,2,16,false);
+  await unit(true,220,2,16,false);
+  await unit(false,220,2,16,false);
+  await unit(true,220,2,16,false);
+  await unit(false,220,2,16,false);
+  await unit(true,220,2,16,false);
+  await unit(false,220,2,16,false);
+  out.textContent += " ";
+  await unit(true,230,2,16,false);
+  await unit(false,230,2,16,false);
+  await unit(true,230,2,16,false);
+  await unit(false,230,2,16,false);
+  await unit(true,230,2,16,false);
+  await unit(false,230,2,16,false);
+  await unit(true,230,2,16,false);
+  await unit(false,230,2,16,false);
+  out.textContent += " ";
+  await unit(true,240,2,16,false);
+  await unit(false,240,2,16,false);
+  await unit(true,240,2,16,false);
+  await unit(false,240,2,16,false);
+  await unit(true,240,2,16,false);
+  await unit(false,240,2,16,false);
+  await unit(true,240,2,16,false);
+  await unit(false,240,2,16,false);
+  out.textContent += " ";
+  await unit(true,250,2,16,false);
+  await unit(false,250,2,16,false);
+  await unit(true,250,2,16,false);
+  await unit(false,250,2,16,false);
+  await unit(true,250,2,16,false);
+  await unit(false,250,2,16,false);
+  await unit(true,250,2,16,false);
+  await unit(false,250,2,16,false);
+  out.textContent += " ";
+  nl();
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  await unit(true,256,1,16,false);
+  nl();
+}
+startBtn.addEventListener('click', run);
+</script>
+</body>
+</html>
+
 <!--
 old version
 <!DOCTYPE html>
