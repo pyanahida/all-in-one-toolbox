@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XML → ARSC · 资源表编译器</title>
 <link rel="stylesheet" href="./arsc_compile.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
@@ -54,6 +55,7 @@
     支持 string / color / dimen / bool / integer / style / attr / array / plurals / id、样式字符串、配置限定符与 public.xml
   </footer>
 </div>
+<p class="title" style="border: none; width: fit-content; margin: 0 auto;"><img class="back"  src="./assets/back.svg" onclick="switchPage()"></p>
 <script>/* arsc-core.js — resources.arsc 解析 + res/values/*.xml 还原（浏览器 / Node 通用，无依赖） */
 (function (root, factory) {
   const api = factory();
@@ -1748,6 +1750,10 @@
   ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));
   d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.arrayBuffer().then(b=>load(f.name,b)).catch(err);});
 })();
+</script>
+<script type="module">
+import { switchPage } from "./js/pages.js";
+window.switchPage = switchPage;
 </script>
 </body>
 </html>
